@@ -1,0 +1,48 @@
+# Binaries
+/bin/
+/dist/
+/build/
+*.exe
+*.out
+*.test
+
+# Go build cache
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Go modules cache (optional local ignore)
+vendor/
+
+# Test coverage
+coverage.out
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+# GoLand / JetBrains
+.idea/
+*.iml
+
+# Migration / local DB files (if any)
+*.sqlite
+*.db
+
+# Temporary files
+tmp/
+temp/
