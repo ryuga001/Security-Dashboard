@@ -1,14 +1,20 @@
 package routes
 
-import "github.com/gin-gonic/gin"
+import (
+	"server/internal/handlers"
 
-func RegisterRoutes(router *gin.Engine) {
+	"github.com/gin-gonic/gin"
+)
+
+func RegisterRoutes(router *gin.Engine, eventHandler *handlers.EventHandler, policyHandler *handlers.PolicyHandler) {
 
 	router.GET("/health", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"status":  "ok",
-			"service": "dlp-server",
-		})
+		c.JSON(200, gin.H{"status": "ok"})
 	})
 
+	// POLICIES
+	router.POST("/policies", policyHandler.CreatePolicy)
+	router.GET("/policies", policyHandler.GetPolicies)
+
+	router.POST("/events", eventHandler.CreateEvent)
 }
